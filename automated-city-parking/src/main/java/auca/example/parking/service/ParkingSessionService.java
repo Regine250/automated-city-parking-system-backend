@@ -38,11 +38,11 @@ public class ParkingSessionService {
         }
 
         if (ps.getSessionDate().isBefore(LocalDate.now())) {
-            return "The Parking session date can't be in the past";
+            return "Parking session date cannot be in the past";
         }
 
         if (ps.getHours() <= 0) {
-            return "Parking hours mustn't be greater than zero";
+            return "Parking hours must be greater than zero";
         }
 
         if (ps.getBayLabel() == null ||
@@ -60,7 +60,7 @@ public class ParkingSessionService {
                 .orElse(null);
 
         if (motorist == null) {
-            return "The motorist with that ID doesn't exists";
+            return "The motorist with that ID does not exists";
         }
 
         if (ps.getAttendant() == null ||
@@ -73,7 +73,7 @@ public class ParkingSessionService {
                 .orElse(null);
 
         if (attendant == null) {
-            return "An attendant with that ID doesn't exist";
+            return "The attendant with that ID does not exist";
         }
 
         if (repo.existsByAttendantAndSessionDateAndStatusNot(
@@ -81,7 +81,7 @@ public class ParkingSessionService {
                 ps.getSessionDate(),
                 SessionStatus.CANCELLED)) {
 
-            return "The Attendant already supervises a session on that date";
+            return "Attendant already supervises a session on that date";
         }
 
         ps.setMotorist(motorist);
@@ -109,7 +109,7 @@ public class ParkingSessionService {
         ParkingSession ps = repo.findById(id).orElse(null);
 
         if (ps == null) {
-            return "The parking session with that id doesn't exist";
+            return "The parking session with that id does not exist";
         }
 
         ps.setSessionDate(newData.getSessionDate());
@@ -124,7 +124,7 @@ public class ParkingSessionService {
                     .orElse(null);
 
             if (motorist == null) {
-                return "The motorist with that ID doesn't exist";
+                return "The motorist with that ID does not exist";
             }
 
             ps.setMotorist(motorist);
@@ -138,7 +138,7 @@ public class ParkingSessionService {
                     .orElse(null);
 
             if (attendant == null) {
-                return "The attendant with that ID doesn't exist";
+                return "Attendant with that ID does not exist";
             }
 
             ps.setAttendant(attendant);
@@ -146,7 +146,7 @@ public class ParkingSessionService {
 
         repo.save(ps);
 
-        return "The Parking session was updated successfully";
+        return "Parking session updated successfully";
     }
 
     public String deleteParkingSession(UUID id) {
@@ -167,7 +167,7 @@ public class ParkingSessionService {
         ParkingSession ps = repo.findById(id).orElse(null);
 
         if (ps == null) {
-            return "A parking session with that id doesn't exist";
+            return "The parking session with that id does not exist";
         }
 
         SessionStatus current = ps.getStatus();
@@ -193,7 +193,7 @@ public class ParkingSessionService {
         ps.setStatus(status);
         repo.save(ps);
 
-        return "The Parking session status is successfully updated";
+        return "Parking session status updated successfully";
     }
 
     public List<ParkingSession> byStatus(SessionStatus status) {
