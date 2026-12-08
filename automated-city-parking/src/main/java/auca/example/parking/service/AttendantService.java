@@ -21,8 +21,7 @@ public class AttendantService {
     public String saveAttendant(Attendant a) {
         if (a.getParkingLot() != null && a.getParkingLot().getId() != null) {
             ParkingLot lot = lotRepo.findById(a.getParkingLot().getId()).orElse(null);
-            if (lot == null)
-                return "There isn't parking lot with that lotNumber";
+            if (lot == null) return "The parking lot with that lotNumber does not exist";
             a.setParkingLot(lot);
         }
         if (a.getVehicleTypes() != null && !a.getVehicleTypes().isEmpty()) {
@@ -36,7 +35,7 @@ public class AttendantService {
             a.setVehicleTypes(managed);
         }
         repo.save(a);
-        return "An Attendant was saved successfully";
+        return "Attendant saved successfully";
     }
 
     public List<Attendant> getAllAttendants() {
@@ -49,7 +48,7 @@ public class AttendantService {
     public String updateAttendant(UUID id, Attendant newData) {
         Attendant a = repo.findById(id).orElse(null);
         if (a == null)
-            return "There isn't an attendant with that id";
+            return "The attendant with that id does not exist";
         a.setFirstName(newData.getFirstName());
         a.setLastName(newData.getLastName());
         a.setBadgeNumber(newData.getBadgeNumber());
@@ -57,7 +56,7 @@ public class AttendantService {
         if (newData.getParkingLot() != null && newData.getParkingLot().getId() != null) {
             ParkingLot lot = lotRepo.findById(newData.getParkingLot().getId()).orElse(null);
             if (lot == null)
-                return "The parking lot with that lotNumber doesn't exist";
+                return "The parking lot with that lotNumber does not exist";
             a.setParkingLot(lot);
         } else if (newData.getParkingLot() == null) {
             a.setParkingLot(null);
@@ -73,43 +72,42 @@ public class AttendantService {
             a.setVehicleTypes(managed);
         }
         repo.save(a);
-        return "An Attendant was updated successfully";
+        return "Attendant updated successfully";
     }
 
     public String deleteAttendant(UUID id) {
-        if (!repo.existsById(id))
-            return "There isn't attendant with that id";
+        if (!repo.existsById(id)) return "The attendant with that id does not exist";
         repo.deleteById(id);
-        return "The Attendant was deleted successfully";
+        return "Attendant deleted successfully";
     }
 
     public String addVehicleType(UUID attendantId, UUID vehicleTypeId) {
         Attendant a = repo.findById(attendantId).orElse(null);
         if (a == null)
-            return "There isn't an attendant with that id";
+            return "The attendant with that id does not exist";
         VehicleType vt = vtRepo.findById(vehicleTypeId).orElse(null);
         if (vt == null)
-            return "That vehicle type doesn't exist";
+            return "That vehicle type does not exist";
         if (a.getVehicleTypes().contains(vt))
-            return "There is an attendant with that vehicle type";
+            return "The attendant already has that vehicle type";
         a.getVehicleTypes().add(vt);
         repo.save(a);
-        return "The Vehicle type was added to the attendant";
+        return "Vehicle type added to the attendant";
     }
 
     public String moveAttendantToParkingLot(UUID attendantId, int lotNumber) {
         Attendant a = repo.findById(attendantId).orElse(null);
         if (a == null)
-            return "There is no attendant with that id";
+            return "The attendant with that id does not exist";
         ParkingLot lot = lotRepo.findByLotNumber(lotNumber).orElse(null);
         if (lot == null)
-            return "There is no parking lot with that lotNumber";
+            return "The parking lot with that lotNumber does not exist";
         if (repo.existsByParkingLot(lot) && (a.getParkingLot() == null || !a.getParkingLot().getId().equals(lot.getId()))) {
             return "That parking lot is taken by another attendant";
         }
         a.setParkingLot(lot);
         repo.save(a);
-        return "The Parking lot was changed successfully";
+        return "Parking lot changed successfully";
     }
 
     public List<Attendant> getAttendantsByVehicleType(String name) {

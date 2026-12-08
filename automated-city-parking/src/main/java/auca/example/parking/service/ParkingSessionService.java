@@ -52,7 +52,7 @@ public class ParkingSessionService {
 
         if (ps.getMotorist() == null ||
                 ps.getMotorist().getId() == null) {
-            return "The ID of the Motorist is required";
+            return "ID of the Motorist is required";
         }
 
         Motorist motorist = motoristRepo
@@ -65,7 +65,7 @@ public class ParkingSessionService {
 
         if (ps.getAttendant() == null ||
                 ps.getAttendant().getId() == null) {
-            return "An Attendant ID is required";
+            return "Attendant ID is required";
         }
 
         Attendant attendant = attendantRepo
@@ -154,12 +154,12 @@ public class ParkingSessionService {
         ParkingSession ps = repo.findById(id).orElse(null);
 
         if (ps == null) {
-            return "The parking session with that id doesn't exist";
+            return "The parking session with that id does not exist";
         }
 
         repo.deleteById(id);
 
-        return "A Parking session was deleted successfully";
+        return "Parking session deleted successfully";
     }
 
     public String updateStatus(UUID id, SessionStatus status) {
@@ -219,7 +219,7 @@ public class ParkingSessionService {
                 .orElse(null);
 
         if (attendant == null) {
-            return "The attendant with that id doesn't exist";
+            return "The attendant with that id does not exist";
         }
 
         int count = repo.cancelDay(attendant, date);

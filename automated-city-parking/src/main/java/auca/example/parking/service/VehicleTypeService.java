@@ -24,16 +24,16 @@ public class VehicleTypeService {
     public String updateVehicleType(UUID id, VehicleType newData) {
         VehicleType v = repo.findById(id).orElse(null);
         if (v == null)
-            return "The vehicle type with that id doesn't exist";
+            return "The vehicle type with that id does not exist";
         v.setName(newData.getName());
         repo.save(v);
-        return "Vehicle type was updated successfully";
+        return "Vehicle type updated successfully";
     }
     public String deleteVehicleType(UUID id) {
         if (!repo.existsById(id))
-            return "There is no vehicle type with that id ";
+            return "The vehicle type with that id does not exist";
         repo.deleteById(id);
-        return "The Vehicle was type deleted successfully";
+        return "Vehicle type deleted successfully";
     }
     public List<VehicleType> getUnused() {
         return repo.findUnused();
