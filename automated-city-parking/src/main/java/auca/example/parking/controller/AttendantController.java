@@ -18,7 +18,9 @@ public class AttendantController {
     @PostMapping("/save")
     public ResponseEntity<?> save(@RequestBody Attendant a) {
         String msg = service.saveAttendant(a);
-        return new ResponseEntity<>(msg, HttpStatus.CREATED);
+        if (msg.equals("Attendant saved successfully"))
+            return new ResponseEntity<>(msg, HttpStatus.CREATED);
+        return new ResponseEntity<>(msg, HttpStatus.NOT_FOUND);
     }
     @GetMapping("/all")
     public ResponseEntity<?> all() {
