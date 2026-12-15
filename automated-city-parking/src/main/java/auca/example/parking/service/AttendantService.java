@@ -21,7 +21,7 @@ public class AttendantService {
     public String saveAttendant(Attendant a) {
         if (a.getParkingLot() != null && a.getParkingLot().getId() != null) {
             ParkingLot lot = lotRepo.findById(a.getParkingLot().getId()).orElse(null);
-            if (lot == null) return "The parking lot with that lotNumber does not exist";
+            if (lot == null) return "The parking lot with that id does not exist";
             a.setParkingLot(lot);
         }
         if (a.getVehicleTypes() != null && !a.getVehicleTypes().isEmpty()) {
@@ -56,7 +56,7 @@ public class AttendantService {
         if (newData.getParkingLot() != null && newData.getParkingLot().getId() != null) {
             ParkingLot lot = lotRepo.findById(newData.getParkingLot().getId()).orElse(null);
             if (lot == null)
-                return "The parking lot with that lotNumber does not exist";
+                return "The parking lot with that id does not exist";
             a.setParkingLot(lot);
         } else if (newData.getParkingLot() == null) {
             a.setParkingLot(null);
