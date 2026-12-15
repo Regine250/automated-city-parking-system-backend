@@ -1,7 +1,10 @@
 {
   "info": {
-    "name":"Automated City Parking System",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    "_postman_id": "25fd43d0-b4f1-4070-97c7-6656115c62e9",
+    "name": "Automated City Parking System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "58469263",
+    "_collection_link": "https://go.postman.co/collection/58469263-25fd43d0-b4f1-4070-97c7-6656115c62e9?source=collection_link"
   },
   "item": [
     {
@@ -14,14 +17,15 @@
             "value": "application/json"
           }
         ],
-        "url": {
-          "raw": "http://localhost:8085/api/parking-sessions/save"
-        },
         "body": {
           "mode": "raw",
           "raw": "{\"sessionDate\": \"{{sessionDate}}\", \"bayLabel\": \"B1\", \"hours\": 2, \\\"motorist\\\": {\\\"id\\\": \\\"{{motoristId}}\\\"}, \\\"attendant\\\": {\\\"id\\\": \\\"{{attendantId}}\" }}"
+        },
+        "url": {
+          "raw": ""
         }
-      }
+      },
+      "response": []
     },
     {
       "name": "A2 - Get all parking sessions",
@@ -29,9 +33,10 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "http://localhost:8085/api/parking-sessions/all"
+          "raw": ""
         }
-      }
+      },
+      "response": []
     },
     {
       "name": "A2 - Get parking session by id",
@@ -39,9 +44,10 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "http://localhost:8085/api/parking-sessions/{{parkingSessionId}}"
+          "raw": ""
         }
-      }
+      },
+      "response": []
     },
     {
       "name": "A2 - Update parking session",
@@ -53,14 +59,15 @@
             "value": "application/json"
           }
         ],
-        "url": {
-          "raw": "http://localhost:8085/api/parking-sessions/update/{{parkingSessionId}}"
-        },
         "body": {
           "mode": "raw",
           "raw": "{\"sessionDate\": \"{{sessionDate}}\", \"bayLabel\": \"B2\", \"hours\": 3}"
+        },
+        "url": {
+          "raw": ""
         }
-      }
+      },
+      "response": []
     },
     {
       "name": "A2 - Delete parking session",
@@ -68,9 +75,10 @@
         "method": "DELETE",
         "header": [],
         "url": {
-          "raw": "http://localhost:8085/api/parking-sessions/delete/{{parkingSessionId}}"
+          "raw": ""
         }
-      }
+      },
+      "response": []
     },
     {
       "name": "B1 - Motorists by last name",
@@ -78,9 +86,10 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "http://localhost:8085/api/motorists/by-last-name?lastName=igihozo"
+          "raw": ""
         }
-      }
+      },
+      "response": []
     },
     {
       "name": "B2 - Parking sessions by status",
@@ -88,9 +97,10 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "http://localhost:8085/api/parking-sessions/by-status?status=RESERVED"
+          "raw": ""
         }
-      }
+      },
+      "response": []
     },
     {
       "name": "B3 - Parking sessions between",
@@ -98,9 +108,10 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "http://localhost:8085/api/parking-sessions/between?start=2026-10-01&end=2026-10-31"
+          "raw": ""
         }
-      }
+      },
+      "response": []
     },
     {
       "name": "C1 - Attendants by vehicle type",
@@ -108,9 +119,10 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "http://localhost:8085/api/attendants/by-vehicle-type?name=car"
+          "raw": ""
         }
-      }
+      },
+      "response": []
     },
     {
       "name": "C2 - Free parking lots",
@@ -118,9 +130,10 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "http://localhost:8085/api/parking-lots/free"
+          "raw": ""
         }
-      }
+      },
+      "response": []
     },
     {
       "name": "C3 - Unused vehicle types",
@@ -128,9 +141,10 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "http://localhost:8085/api/vehicle-types/unused"
+          "raw": ""
         }
-      }
+      },
+      "response": []
     },
     {
       "name": "C4 - Motorists of attendant",
@@ -138,9 +152,10 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "http://localhost:8085/api/motorists/of-attendant/{{attendantId}}"
+          "raw": ""
         }
-      }
+      },
+      "response": []
     },
     {
       "name": "D1 - Safe saving",
@@ -152,14 +167,15 @@
             "value": "application/json"
           }
         ],
-        "url": {
-          "raw": "http://localhost:8085/api/parking-sessions/save"
-        },
         "body": {
           "mode": "raw",
           "raw": "{\"sessionDate\": \"2020-01-01\", \"bayLabel\": \"X\", \"hours\": 1}"
+        },
+        "url": {
+          "raw": ""
         }
-      }
+      },
+      "response": []
     },
     {
       "name": "D2 - Status flow",
@@ -167,9 +183,10 @@
         "method": "PATCH",
         "header": [],
         "url": {
-          "raw": "http://localhost:8085/api/parking-sessions/{{parkingSessionId}}/status?status=PARKED"
+          "raw": ""
         }
-      }
+      },
+      "response": []
     },
     {
       "name": "D3 - Add vehicle type",
@@ -177,9 +194,10 @@
         "method": "PUT",
         "header": [],
         "url": {
-          "raw": "http://localhost:8085/api/attendants/{{attendantId}}/vehicle-types/{{vehicleTypeId}}"
+          "raw": ""
         }
-      }
+      },
+      "response": []
     },
     {
       "name": "D4 - Move attendant",
@@ -187,9 +205,10 @@
         "method": "PATCH",
         "header": [],
         "url": {
-          "raw": "http://localhost:8085/api/attendants/{{attendantId}}/parking-lot?lotNumber=4"
+          "raw": ""
         }
-      }
+      },
+      "response": []
     },
     {
       "name": "E1 - Write fee receipt",
@@ -201,14 +220,15 @@
             "value": "application/json"
           }
         ],
-        "url": {
-          "raw": "http://localhost:8085/api/fee-receipts/save?parkingSessionId={{exitedSessionId}}"
-        },
         "body": {
           "mode": "raw",
           "raw": "{\"feeType\": \"Hourly\", \"notes\": \"Three hours\", \"amountRwf\": 1500}"
+        },
+        "url": {
+          "raw": ""
         }
-      }
+      },
+      "response": []
     },
     {
       "name": "E2 - Fee receipt history",
@@ -216,9 +236,10 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "http://localhost:8085/api/fee-receipts/motorist/RAD123B"
+          "raw": ""
         }
-      }
+      },
+      "response": []
     },
     {
       "name": "E3 - Delete fee receipt",
@@ -226,9 +247,10 @@
         "method": "DELETE",
         "header": [],
         "url": {
-          "raw": "http://localhost:8085/api/fee-receipts/delete/{{feeReceiptId}}"
+          "raw": ""
         }
-      }
+      },
+      "response": []
     },
     {
       "name": "F1 - Sessions by status",
@@ -236,9 +258,10 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "http://localhost:8085/api/parking-sessions/stats/by-status"
+          "raw": ""
         }
-      }
+      },
+      "response": []
     },
     {
       "name": "F2 - Cancel day",
@@ -246,9 +269,10 @@
         "method": "PATCH",
         "header": [],
         "url": {
-          "raw": "http://localhost:8085/api/parking-sessions/cancel-day?attendantId={{attendantId}}&date=2026-10-20"
+          "raw": ""
         }
-      }
+      },
+      "response": []
     },
     {
       "name": "Bonus - Dashboard",
@@ -256,9 +280,10 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "http://localhost:8085/api/dashboard/summary"
+          "raw": ""
         }
-      }
+      },
+      "response": []
     },
     {
       "name": "Bonus - Page",
@@ -266,9 +291,10 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "http://localhost:8085/api/parking-sessions/page?page=0&size=5&sort=sessionDate,desc"
+          "raw": ""
         }
-      }
+      },
+      "response": []
     }
   ],
   "variable": [
@@ -298,7 +324,7 @@
     },
     {
       "key": "sessionDate",
-      "value": "2026-12-01"
+      "value": "2026-12-25"
     }
   ]
 }
