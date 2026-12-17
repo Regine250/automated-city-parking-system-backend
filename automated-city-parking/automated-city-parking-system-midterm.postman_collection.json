@@ -19,7 +19,7 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\"sessionDate\": \"{{sessionDate}}\", \"bayLabel\": \"B1\", \"hours\": 2, \\\"motorist\\\": {\\\"id\\\": \\\"{{motoristId}}\\\"}, \\\"attendant\\\": {\\\"id\\\": \\\"{{attendantId}}\" }}"
+          "raw": "{\"sessionDate\": \"{{sessionDate}}\", \"bayLabel\": \"B1\", \"hours\": 2, \\\"motorist\\\": {\\\"id\\\": \\\"{{motoristId}}\\\"}, \\\"attendant\\\": {\\\"id\\\": \\\"{{attendantId}}\\\" }}"
         },
         "url": {
           "raw": ""
