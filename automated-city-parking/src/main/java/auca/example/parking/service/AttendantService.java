@@ -1,10 +1,8 @@
 package auca.example.parking.service;
 
 import java.util.*;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
 import auca.example.parking.model.domain.Attendant;
 import auca.example.parking.model.domain.ParkingLot;
 import auca.example.parking.model.domain.VehicleType;
