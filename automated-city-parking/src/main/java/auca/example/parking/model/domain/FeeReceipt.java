@@ -2,7 +2,6 @@ package auca.example.parking.model.domain;
 
 import java.time.LocalDate;
 import java.util.UUID;
-
 import jakarta.persistence.*;
 
 @Entity

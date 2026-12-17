@@ -2,10 +2,8 @@ package auca.example.parking.service;
 
 import java.time.LocalDate;
 import java.util.*;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
 import auca.example.parking.model.domain.FeeReceipt;
 import auca.example.parking.model.domain.ParkingSession;
 import auca.example.parking.model.domain.SessionStatus;
