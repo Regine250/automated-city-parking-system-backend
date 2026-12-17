@@ -60,12 +60,12 @@ public class ParkingSessionService {
                 .orElse(null);
 
         if (motorist == null) {
-            return "The motorist with that ID does not exists";
+            return "The motorist with that id does not exists";
         }
 
         if (ps.getAttendant() == null ||
                 ps.getAttendant().getId() == null) {
-            return "Attendant ID is required";
+            return "Attendant id is required";
         }
 
         Attendant attendant = attendantRepo
@@ -73,7 +73,7 @@ public class ParkingSessionService {
                 .orElse(null);
 
         if (attendant == null) {
-            return "The attendant with that ID does not exist";
+            return "The attendant with that id does not exist";
         }
 
         if (repo.existsByAttendantAndSessionDateAndStatusNot(
@@ -124,7 +124,7 @@ public class ParkingSessionService {
                     .orElse(null);
 
             if (motorist == null) {
-                return "The motorist with that ID does not exist";
+                return "The motorist with that id does not exist";
             }
 
             ps.setMotorist(motorist);
@@ -138,7 +138,7 @@ public class ParkingSessionService {
                     .orElse(null);
 
             if (attendant == null) {
-                return "Attendant with that ID does not exist";
+                return "Attendant with that id does not exist";
             }
 
             ps.setAttendant(attendant);
