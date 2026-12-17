@@ -154,12 +154,12 @@ public class ParkingSessionService {
         ParkingSession ps = repo.findById(id).orElse(null);
 
         if (ps == null) {
-            return "The parking session with that id does not exist";
+            return "The parking session with that id does not exist.";
         }
 
         repo.deleteById(id);
 
-        return "Parking session deleted successfully";
+        return "Parking session deleted successfully.";
     }
 
     public String updateStatus(UUID id, SessionStatus status) {

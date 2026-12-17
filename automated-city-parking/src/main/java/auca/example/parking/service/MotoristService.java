@@ -38,9 +38,9 @@ public class MotoristService {
     }
     public String deleteMotorist(UUID id) {
         if (!repo.existsById(id))
-            return "The motorist with that id does not exist";
+            return "The motorist with that id does not exist.";
         repo.deleteById(id);
-        return "Motorist deleted successfully";
+        return "Motorist deleted successfully.";
     }
     public List<Motorist> findByLastName(String lastName) {
         return repo.findByLastNameIgnoreCaseOrderByFirstNameAsc(lastName);

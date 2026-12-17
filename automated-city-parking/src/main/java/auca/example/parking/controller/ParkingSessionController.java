@@ -2,7 +2,6 @@ package auca.example.parking.controller;
 
 import java.time.LocalDate;
 import java.util.UUID;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -11,7 +10,6 @@ import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
 import auca.example.parking.model.domain.ParkingSession;
 import auca.example.parking.model.domain.SessionStatus;
 import auca.example.parking.service.FeeReceiptService;

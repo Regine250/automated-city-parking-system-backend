@@ -10,6 +10,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
 import auca.example.parking.model.domain.Attendant;
 import auca.example.parking.model.domain.ParkingSession;
 import auca.example.parking.model.domain.SessionStatus;
